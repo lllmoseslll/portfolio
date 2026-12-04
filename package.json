@@ -32,7 +32,7 @@
     "react-simple-typewriter": "^5.0.1",
     "sanity": "6.10.0",
     "styled-components": "^6.1.17",
-    "sugar-high": "^1.2.1",
+    "sugar-high": "^2.7.0",
     "tailwind-scrollbar": "^4.0.2"
   },
   "devDependencies": {
