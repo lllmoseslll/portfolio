@@ -2,6 +2,24 @@
 
 The source of **[mosespeter.com](https://mosespeter.com)**: the portfolio and blog of Moses Peter, a full-stack developer in Kampala, Uganda. Content (projects, posts, experience, skills, contact details) is edited in Sanity Studio, served from the same app at `/studio`, and the site is statically generated and refreshed when content is published.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/home-light.png" alt="Home page, light theme"></td>
+    <td><img src="docs/screenshots/home-hero.png" alt="Home page, dark theme"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/projects-page.jpg" alt="Projects page"></td>
+    <td><img src="docs/screenshots/project-page.png" alt="A project page"></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile-home.png" alt="Home page on a phone" width="260">
+  <img src="docs/screenshots/mobile-projects.png" alt="Projects page on a phone" width="260">
+</p>
+
 ## What is on the site
 
 - **One-page portfolio** at `/`: hero, About, Skills, Projects, Experience, Blog and Contact sections, on a snap-scrolling layout.
