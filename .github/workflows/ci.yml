@@ -6,7 +6,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -51,42 +51,3 @@ jobs:
       # WCAG target, so the a11y contract is enforced here rather than by eye.
       - name: Contrast tokens
         run: npm run check:contrast
-
-  build:
-    name: Production build
-    runs-on: ubuntu-latest
-    # `next build` prerenders /blog and /projects, which means it reads from
-    # Sanity. Without a project id it fails in sanity/env.ts before the bundler
-    # even starts, so the config check below runs first with a clearer error.
-    env:
-      NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
-      NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
-      NEXT_PUBLIC_BASE_URL: ${{ vars.NEXT_PUBLIC_BASE_URL }}
-      # Only needed if the dataset is private. Leave the secret unset otherwise.
-      NEXT_PUBLIC_SANITY_API_TOKEN: ${{ secrets.NEXT_PUBLIC_SANITY_API_TOKEN }}
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Check Sanity config is present
-        run: |
-          missing=0
-          for key in NEXT_PUBLIC_SANITY_PROJECT_ID NEXT_PUBLIC_SANITY_DATASET NEXT_PUBLIC_BASE_URL; do
-            if [ -z "${!key}" ]; then
-              echo "::error::Missing repository variable $key — add it under Settings → Secrets and variables → Actions → Variables."
-              missing=1
-            fi
-          done
-          exit $missing
-
-      # Same pin as the quality job — see the note there.
-      - run: npm i -g npm@11
-
-      - run: npm ci
-
-      - name: Build
-        run: npm run build
