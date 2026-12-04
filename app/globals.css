@@ -1,0 +1,1711 @@
+@import 'tailwindcss';
+@source not "../site-design-version-D";
+@source not "../Moses-Peter-Brand-Kit";
+@source not "../brand-kit-skill";
+@plugin 'tailwind-scrollbar';
+
+/* Class strategy, not media strategy: dark mode is a user choice that
+   defaults to system preference (Decision 2), so a class on <html> has to be
+   able to override what the OS says. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* A short window: the 694px laptop and anything shorter, plus the 720px to 760px
+   ones just above the 720px gate. A section can tighten its own spacing under it
+   (Experience, which has the most to say); nothing is scaled (D3, D24). */
+@custom-variant short (@media (max-height: 760px));
+
+/* ---------------------------------------------------------------------------
+   Tokens
+
+   `@theme inline` matters here. Without `inline`, Tailwind copies each value
+   into the generated utility at build time, and the .dark overrides below
+   would never be read. With it, `bg-ground` compiles to `var(--ground)` and
+   the whole palette inverts by swapping one class on <html>.
+
+   Contrast is enforced, not asserted: `npm run check:contrast` parses the
+   :root and .dark blocks below and fails the build on any pair under AA.
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-signal: var(--signal);
+  --color-ink: var(--ink);
+  --color-ground: var(--ground);
+  --color-letter: var(--letter);
+  --color-letter-muted: var(--letter-muted);
+  --color-plate: var(--plate);
+  --color-crane: var(--crane);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-surface: var(--surface);
+  --color-grey: var(--grey);
+  --color-stone: var(--stone);
+
+  /* Three faces, three jobs. Display is used at poster sizes only; body is a
+     serif because the blog has to read like a reading room, not a landing
+     page; mono appears only where the content is genuinely machine data
+     (dates, read time, code) — never as a decorative eyebrow. */
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Sign-painted lettering has violent size contrast — a shopfront is one
+     enormous word and a lot of small print, with little in between. The jump
+     from --text-banner to --text-panel is deliberate and is where that
+     character lives. */
+  --text-sign: clamp(2.5rem, 9vw, 6.5rem);
+  --text-sign--line-height: 0.92;
+  --text-sign--letter-spacing: -0.03em;
+  --text-sign--font-weight: 900;
+
+  --text-banner: clamp(1.75rem, 4.5vw, 3.25rem);
+  --text-banner--line-height: 1;
+  --text-banner--letter-spacing: -0.02em;
+  --text-banner--font-weight: 900;
+
+  --text-panel: 1.375rem;
+  --text-panel--line-height: 1.25;
+
+  --text-body: 1.0625rem; /* serif needs a touch more than 16px to hold up */
+  --text-body--line-height: 1.65;
+
+  --text-note: 0.875rem;
+  --text-note--line-height: 1.5;
+
+  --text-data: 0.75rem;
+  --text-data--line-height: 1.4;
+  --text-data--letter-spacing: 0.08em;
+
+  /* A painted sign has a cut edge, not a rounded one. `--radius-plate` is the
+     2px a brush actually leaves; --radius-chip stays for pills. */
+  --radius-edge: 0px;
+  --radius-plate: 2px;
+  --radius-chip: 9999px;
+
+  /* The three measurements every section on `/` is built from.
+     Consumed as `pb-section`, `px-gutter` and `gap-stack` by
+     components/ui/Section.tsx — the top padding is `pt-section`, the same
+     measure as the bottom.
+
+     Fluid rather than stepped, and that is the point of them. The offsets they
+     replace were tuned at two or three breakpoints per section, which leaves
+     every viewport *between* those breakpoints unattended — a 900px-wide tablet
+     or a 500px-tall landscape phone got whichever set of numbers happened to
+     apply, tuned against a screen it does not resemble. `clamp()` covers the
+     range continuously.
+
+     Vertical measures are in `vh` and horizontal in `vw` on purpose: section
+     padding should breathe with the height available, and a gutter with the
+     width. The ceilings are set at roughly where the old fixed values sat, so
+     at 1440×900 the headings land within a few pixels of where they land today
+     — this is a structural change, not a redesign.
+
+     Named under the `--spacing-*` namespace rather than the plan's `--space-*`
+     so Tailwind generates real utilities from them; `--space-section` would
+     have had to be spelled `py-(--space-section)` at every call site. */
+  /* 6vh rather than 8, with a lower floor: on a 720px screen this hands back
+     about 30px of vertical room, which is the difference between the contact
+     form fitting one screen at 320px and not. */
+  --spacing-section: clamp(2.5rem, 6vh, 6rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 3.75rem);
+  --spacing-stack: clamp(1.5rem, 4vh, 2.5rem);
+
+  /* The header's own height: `h-header` on the shared bar
+     (components/site/HeaderBar.tsx) and the amount the hero gives back, so the
+     header and the hero together are one screen (components/Hero.tsx, D5).
+
+     It is a number, not a measurement to re-take: the bar is `h-header` and its
+     content is centred inside it, so nothing the bar holds can change it. Fixed
+     rather than fluid on purpose. The other three measures breathe with the
+     viewport because they are composition; this one is the height of a real
+     element.
+
+     It no longer pads the sections. The header scrolls away with the first
+     screen instead of staying on top of every one, so a section starts at the
+     top of the window and pads with `--spacing-section` on both ends. */
+  --spacing-header: 5rem;
+}
+
+/* NOTE: `--spacing` is deliberately left at Tailwind's 0.25rem default.
+   Redefining it rescales every p-5 / gap-10 / h-screen offset already in the
+   codebase at once, which is a site-wide regression disguised as a token. */
+
+/* The brand kit's palette (Moses-Peter-Brand-Kit/12-website/brand-tokens.css):
+   signal lime, ink, paper, crane red, olive, sage, white, raised ink, light
+   grey and stone. Names are the site's own and stay put; only the values are
+   the kit's. Every ratio below is what `npm run check:contrast` computes. */
+:root {
+  /* Invariant across themes: the brand lime and the warm near-black.
+     Pure #000 is never used; ink is #0B0B0A. */
+  --signal: #e4ff00;
+  --ink: #0b0b0a;
+
+  /* The inversion. Light mode is the sign: lime ground, ink lettering. */
+  --ground: #e4ff00;
+  --letter: #0b0b0a; /* 17.44:1 on ground */
+  --letter-muted: #3c4202; /* the kit's olive (#4A5200) darkened so the pattern can show under the smoke (D41): 9.43:1 on ground, 10.20:1 on plate */
+  --plate: #f9ffc2; /* white at 76% over lime, as painted: letter 18.86:1 */
+  --crane: #9e0c24; /* 7.35:1 on ground, 7.94:1 on plate. Never on ink. */
+  --paper: #f3f7d4; /* the kit's paper: ink on it 17.88:1 */
+  --paper-ink: #0b0b0a;
+  /* The kit's white, for cards and documents; the three below are the kit's
+     quiet greys. Stone is for shapes only: 2.83:1 on ground, never text. */
+  --surface: #ffffff;
+  --grey: #e4e5df;
+  --stone: #8d8f86;
+  /* The logo's ball: crane red in light, paper in dark (the kit's `--mp-ball`). */
+  --mp-ball: var(--crane);
+}
+
+.dark {
+  --signal: #e4ff00;
+  --ink: #0b0b0a;
+
+  --ground: #0b0b0a;
+  --letter: #e4ff00; /* lime on ink: 17.44:1 on ground, 15.80:1 on plate */
+  --letter-muted: #d0d8b4; /* the kit's sage (#A9B58A) lightened so the smoke at 0.264 and the pattern at .1 keep 4.5:1 (D41): 13.28:1 on ground, 12.03:1 on plate */
+  --plate: #171814; /* the dark surface as painted: raised ink #1B1C17 at 76% over ink */
+  --crane: #f3f7d4; /* paper, the one dark accent: 17.88:1 on ground, 16.20:1 on plate */
+  --paper: #141410; /* the reading sheet: letter on it 16.36:1 */
+  --paper-ink: #e8e4ce;
+  /* The kit's raised ink, for cards on ink; grey and stone are as in light. */
+  --surface: #1b1c17;
+  --grey: #e4e5df;
+  --stone: #8d8f86;
+  /* Paper, the dark ball. `var(--crane)` and not `var(--paper)`: here `--paper`
+     is the reading sheet's near-black. */
+  --mp-ball: var(--crane);
+}
+
+/* Viewport units: `min-h-[100svh]`, never `h-screen`.
+
+   `svh` is the *small* viewport height — the height with the mobile URL bar
+   expanded — and it does not change as that bar collapses. `vh` is the large
+   one, so a `100vh` section is taller than the visible area on first paint and
+   its last row sits under the browser chrome; `dvh` tracks the bar live, which
+   resizes the layout under the reader mid-scroll. `svh` is the only one of the
+   three that is both correct at first paint and stable afterwards.
+
+   No `vh` fallback, and that was tested rather than assumed. Writing one as a
+   two-declaration utility produced a stylesheet with the fallback deleted:
+   Lightning CSS removes it as redundant against this project's targets, which
+   are Tailwind v4's baseline of Safari 16.4 / Chrome 111 / Firefox 128 — every
+   one of them above `svh` support. A browser old enough to lack `svh` cannot
+   render `oklab()`, `@property` or the cascade layers this stylesheet is built
+   from, so it was never going to see these sections in the first place. */
+
+@layer base {
+  /* The document is the scroller.
+
+     Snap scrolling used to live on a `h-screen overflow-y-scroll` div inside
+     the page, which meant the browser's own scroller never moved: mobile URL
+     bars never collapsed, `scrollIntoView` and `#id` links scrolled the wrong
+     box, and the blog could not share this shell. Moving it here hands the
+     page back to the browser. */
+  /* Mandatory snapping is the poster's character (Decision 3 of the first
+     plan), and it has no height hatch. That is the change, and the number it
+     deleted was doing real damage.
+
+     There was a `@media (max-height: 719px)` rule here dropping the page to `y
+     proximity`, on the reasoning that mandatory snapping is only safe where a
+     section fits the screen, and that below that height sections grow and
+     snapping would compete with the reader for the space the content spilled
+     into. It was written to match the gate in `components/ui/Section.tsx`, on
+     the rule that the two had to be the same number.
+
+     They are not the same question, and 719 is not a rare height. A 1920×1080
+     monitor at the 125% scaling Windows ships by default is a 1536×864 screen,
+     and Chrome's chrome takes it to a 694px viewport — so the hatch fired on an
+     ordinary desktop, not on a phone. Every section on that machine measures
+     exactly 694px, one screen each, with the tallest (Contact) needing 679 of
+     them; nothing was spilling into anything. The page free-scrolled and came
+     to rest halfway between two sections, which is the one thing this design is
+     built not to do. The same hatch at 700 once did this on a 1366×768 laptop,
+     and raising it to 720 widened the hole rather than closing it.
+
+     The premise was also just wrong, and the deleted rule's own comment said
+     so: a snap area larger than the snapport must remain freely scrollable per
+     spec, and Chrome does it. Re-measured before deleting it — `y
+     mandatory` at 1536×694 with Contact forced to 1214px, asked to rest at
+     three positions inside it, held every one of them exactly. An oversized
+     section is not a trap; it is a section you scroll through, with snapping
+     resuming at the next one. That is the behaviour on a landscape phone too.
+
+     So the two numbers part company, and neither has lost anything.
+     `components/ui/Section.tsx` keeps its 720 gate, because that gate answers
+     "can a section hold its content in one screen" — a question about clipping,
+     which is genuinely about height. This answers "should the page come to rest
+     between two sections", and the answer to that one is no, at every height. */
+  html {
+    background-color: var(--ground);
+    color-scheme: light;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* `overflow-x` is deliberately set on <html> only, never on <body>. Setting
+     it on both makes body's overflow-y compute to `auto` as well, which turns
+     body into a second scroll container and breaks the sticky header.
+
+     No `background-color` here, and that is load-bearing rather than tidying.
+     The smoke canvas (`z-index: -1`) and the pattern (`-2`) are children of
+     <body>, and negative-z children of the root stacking context paint
+     *before* body's own background — so an opaque background on <body> hides
+     them completely. The ground colour
+     lives on <html> alone, where it paints as the canvas behind everything. */
+  body {
+    color: var(--letter);
+    font-family: var(--font-body);
+  }
+
+  /* Display face for headings by default. Sizes stay with the component —
+     this only settles which face carries them. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  /* One visible focus ring for everything, in crane so it reads as the
+     site's one accent rather than a browser default. Crane is red in light
+     (7.94:1 on plate, 7.35:1 on ground) and paper in dark (16.20:1 on plate,
+     17.88:1 on ground), well past the 3:1 that non-text UI needs. */
+  :focus-visible {
+    outline: 2px solid var(--crane);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* The things that loop or pulse by themselves, switched off by name and not
+       left to the blanket rule above. That rule shortens a loop to one
+       0.01ms pass, which is invisible but is still an animation running when
+       something reads `getAnimations()`, and a loop with a delay (the digits')
+       would sit on its first frame for the length of the delay. What is left
+       is the rest state each one is drawn in without its animation: the
+       portrait flat, its ball still, the dots at full strength. `!important`
+       because these classes live in `@layer components`, which a normal
+       declaration here would lose to. */
+    .hero-card__tilt,
+    .hero-card__tilt > .hero-card__ball,
+    .hero-dot,
+    .now-dot,
+    .skill-stack__layer,
+    .tool-band__track,
+    .contact-ball {
+      animation: none !important;
+    }
+
+    /* The digits are drawn at their final value, as under the pause switch. */
+    .odo > span {
+      animation: none !important;
+      transform: translateY(calc(var(--d) * -1em)) !important;
+    }
+  }
+
+  /* The "Pause motion" switch (D35, WCAG 2.2.2). `MotionSwitch` puts this class
+     on <html>, and `ThemeScript` puts it back before first paint when the
+     visitor chose it earlier. Everything that moves by itself for more than
+     five seconds is a CSS animation, so one rule stops them all, pseudo
+     elements included. `paused`, not `none`: nothing jumps to its end state,
+     it holds where it was. */
+  .motion-paused *,
+  .motion-paused *::before,
+  .motion-paused *::after {
+    animation-play-state: paused !important;
+  }
+
+  /* Smooth scrolling is movement too: a menu link that scrolls to a section
+     jumps there instead, as it does under the system setting. (`<html>` carries
+     the class, so this selector is the root element itself.) */
+  .motion-paused {
+    scroll-behavior: auto !important;
+  }
+
+  /* The exception is an animation that plays once and starts from nothing: the
+     logo's 4.5s intro draws the lockup from opacity 0. Paused from the first
+     frame it would sit there and the header would have no logo, so under
+     `.motion-paused` it is dropped and the lockup shows as drawn, which is what
+     the logo's own reduced-motion rule does too. */
+  .motion-paused .mpl-a,
+  .motion-paused .mpl-a * {
+    animation: none !important;
+  }
+
+  /* The hero's typed line is script, not CSS, so the rules above cannot stop
+     it (D35). `TypedLine` stops rendering the typewriter when motion is paused
+     or reduced; these two rules do the same before the script has run, so a
+     visitor who chose either never sees the role line empty while the page
+     hydrates. `!important` because the transparent copy's colour is a utility,
+     and utilities come after this layer. */
+  .motion-paused #hero-heading .text-transparent {
+    color: var(--letter) !important;
+  }
+
+  .motion-paused #hero-heading [data-typewriter] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hero-heading .text-transparent {
+      color: var(--letter) !important;
+    }
+
+    #hero-heading [data-typewriter] {
+      display: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------------------
+     Surfaces, buttons and the hover state (D35; mk_d.py:129-139, :167-168,
+     :189-190, :423-424).
+
+     **Hover moves nothing.** Every state below changes colour, a background
+     image or a shadow, never size, padding, border width or position, so no
+     neighbour is pushed. The nudge (`.btn:hover`, `.tile:hover`, below) is a `translate`, which moves
+     the painted box and nothing around it.
+
+     **How the colours flip.** A card on hover is an ink plate with lime
+     lettering (light) or a lime plate with ink lettering (dark). Children set
+     their colour with `text-letter` and `text-letter-muted`, which read
+     `--letter` and `--letter-muted`, so those two are redefined on the hovered
+     element rather than `color` alone. The ground is `--ink` or `--signal`
+     named outright: `--letter` is the very variable being redefined.
+
+     **The pointer's variables** are written by components/site/Pointer.tsx on
+     the card, button or tile under the pointer: `--cx` and `--cy` (its place
+     in the box, in percent) place the light below, `--tx` and `--ty` (-1 to 1)
+     drive the nudge. They are absent on a touch screen, under reduced motion
+     and while motion is paused, and every use falls back to the middle or to
+     zero, so a card lights from its centre there and nothing is nudged. */
+  .surface {
+    background-color: color-mix(in oklab, var(--surface) 76%, transparent);
+    border: 2px solid var(--letter);
+    border-radius: var(--radius-plate);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+
+  .surface-hover,
+  .btn-outline {
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  /* `:focus-visible` so the keyboard sees what the pointer sees, and
+     `:focus-within` for a card whose link holds the focus. */
+  .surface-hover:hover,
+  .surface-hover:focus-visible,
+  .surface-hover:focus-within,
+  .btn-outline:hover,
+  .btn-outline:focus-visible {
+    background-color: var(--ink);
+    background-image: radial-gradient(
+      380px circle at var(--cx, 50%) var(--cy, 50%),
+      rgb(228 255 0 / 0.26),
+      transparent 70%
+    );
+    border-color: var(--ink);
+    color: var(--signal);
+    --letter: var(--signal);
+    --letter-muted: rgb(243 247 212 / 0.8);
+  }
+
+  .dark .surface-hover:hover,
+  .dark .surface-hover:focus-visible,
+  .dark .surface-hover:focus-within,
+  .dark .btn-outline:hover,
+  .dark .btn-outline:focus-visible {
+    background-color: var(--signal);
+    border-color: var(--signal);
+    color: var(--ink);
+    --letter: var(--ink);
+    --letter-muted: rgb(11 11 10 / 0.72);
+  }
+
+  /* Buttons: one size and one voice. `.btn` is the `--letter` ground with the
+     `--ground` text, ink with lime in light and lime with ink in dark. */
+  .btn,
+  .btn-outline,
+  .btn-crane {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 24px;
+    border: 2px solid var(--letter);
+    border-radius: var(--radius-plate);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s,
+      translate 0.15s;
+  }
+
+  .btn {
+    background-color: var(--letter);
+    color: var(--ground);
+  }
+
+  /* The solid button turns hollow, as the header's Contact me always did. */
+  .btn:hover,
+  .btn:focus-visible {
+    background-color: transparent;
+    color: var(--letter);
+  }
+
+  /* Toward the pointer by up to 6px by 4px (`mk_d.py:133`), in `translate` so
+     it never touches the box the neighbours are laid out around. `--tx` and
+     `--ty` come from Pointer.tsx; without them (touch, reduced motion, paused)
+     it is 0 and the button stays put. */
+  .btn:hover {
+    translate: calc(var(--tx, 0) * 6px) calc(var(--ty, 0) * 4px);
+  }
+
+  .tile:is(a, button):hover {
+    translate: calc(var(--tx, 0) * 3px) calc(var(--ty, 0) * 3px);
+  }
+
+  .btn-outline {
+    background-color: color-mix(in oklab, var(--surface) 76%, transparent);
+    color: var(--letter);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+
+  /* `--crane` ground (D8): crane with white in light, paper with ink in dark. */
+  .btn-crane {
+    background-color: var(--crane);
+    border-color: var(--crane);
+    color: #fff;
+  }
+
+  .btn-crane:hover,
+  .btn-crane:focus-visible {
+    background-color: var(--crane);
+    border-color: var(--crane);
+    color: #fff;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .dark .btn-crane,
+  .dark .btn-crane:hover,
+  .dark .btn-crane:focus-visible {
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  /* ---------------------------------------------------------------------------
+     The project carousel (Step 16; D17; mk_d.py:224-228).
+
+     The rail is still a snap scroller; `useRail` still says which slide is
+     current. With motion allowed, a snap cell is `--pc-d` wide, the distance from
+     the middle of one card to the middle of the next (the design's 490 of 520:
+     .94 of a card), with a spacer of half the rail less half a cell at each end so
+     the first and last card can still be centred. So the rail's own scroll IS the
+     carousel's movement: a click on the card on the right scrolls the rail by one
+     cell, `--pc-d`, and that card travels `--pc-d` to the middle, monotonically
+     and in step with the scroll, because nothing else is moving it. (The first
+     build gave every cell the rail's whole width and cancelled the extra with a
+     `translateX` that was itself transitioned. The two clocks fought: a side card
+     overshot the middle by up to 700px the wrong way and came back.)
+
+     What a slide does on top of that cannot move it: it turns, steps back, shrinks
+     and dims about its own middle. Its place against the middle, in slides
+     (`o = i - scrollLeft / pitch`, fractional while the rail is moving), is
+     worked out on every scroll frame by components/Projects.tsx and written as
+     `--s` (`o` held to -1..1), `--a` (its size held to 0..1) and `--f` (how
+     visible it is: 1 inside one place, 0 at two). The tilt, the step back and the dimming are therefore one
+     function of the number the scroll is already moving, so they ease in step with
+     it, from a click, a key, a dot, a drag or the wheel, and never snap. At 0 a
+     slide is flat and full size; at -1 and 1 it is turned 34 degrees, stepped back,
+     scaled to .78 and dimmed; at -2 and 2 the same but out of sight. Before the
+     script runs (and with no script) `data-offset`, set from the first slide, gives
+     the same variables at whole places.
+
+     There is deliberately no transition, for the reason above. `perspective()` is
+     in each slide's own transform list: a perspective property on the scroller, or
+     on a cell, puts the vanishing point somewhere other than the middle of the
+     screen once the rail has scrolled.
+
+     **Nothing here moves by itself, and it all stops for a person who asked.**
+     The whole block is inside `no-preference`, so under reduced motion no slide
+     has a transform, the cells are the rail's whole width again and the rail is the
+     plain snap scroller it was. The "Pause motion" switch keeps the look and moves
+     the rail at once (`useRail` scrolls with `behavior: 'auto'` then). Dimming is
+     `filter`, not `opacity`: a slide that was see-through would also fail a
+     contrast check on its own text, and `--f` is 1 on every slide that is on
+     screen at rest. */
+  [data-project-rail] {
+    --pc-w: min(32rem, 82vw);
+    /* Whole pixels: the rail's pitch is the cell width, and a pitch with a
+       fraction in it leaves every scroll offset half a pixel off the snap. */
+    --pc-d: round(nearest, calc(var(--pc-w) * 0.94), 1px);
+  }
+
+  /* The plain snap scroller: one card to a cell, the cell the rail's width. */
+  [data-carousel] > div {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-carousel] > div {
+      width: var(--pc-d);
+    }
+
+    [data-carousel]::before,
+    [data-carousel]::after {
+      content: '';
+      flex: 0 0 calc(50% - var(--pc-d) / 2);
+    }
+
+    [data-carousel] [data-slide] {
+      --s: 0;
+      --a: 0;
+      --f: 1;
+      --z: 20;
+      --vis: visible;
+      transform: perspective(1700px) translateZ(calc(var(--a) * -120px))
+        rotateY(calc(var(--s) * -34deg)) scale(calc(1 - var(--a) * 0.22));
+      filter: brightness(calc(1 - var(--a) * 0.1))
+        saturate(calc(1 - var(--a) * 0.15)) opacity(var(--f));
+      visibility: var(--vis);
+      position: relative;
+      z-index: var(--z);
+    }
+
+    /* Whole places, for the first paint and for no script. The script's own
+       inline values take over on the first frame and are fractional. */
+    [data-carousel] [data-slide][data-offset='-1'] {
+      --s: -1;
+      --a: 1;
+      --z: 15;
+    }
+
+    [data-carousel] [data-slide][data-offset='1'] {
+      --s: 1;
+      --a: 1;
+      --z: 15;
+    }
+
+    [data-carousel] [data-slide][data-offset='-2'] {
+      --s: -1;
+      --a: 1;
+      --f: 0;
+      --z: 10;
+      --vis: hidden;
+    }
+
+    [data-carousel] [data-slide][data-offset='2'] {
+      --s: 1;
+      --a: 1;
+      --f: 0;
+      --z: 10;
+      --vis: hidden;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     The hero (Step 13; mk_d.py:173-209, :252-259).
+
+     Its own colours, named once. `--hero-plate` is what the design draws in
+     ink: the card's plates, the dot and the ball. In dark the design draws
+     them in paper (`dark.html`: `.pk`, `.ball`), not in the lime that
+     `--letter` is there, so it is a hero variable and not a token.
+     `--band-*` are the tool band's ground, lettering and hover colour (the
+     band is ink with white lettering in light and paper with raised ink in
+     dark, `mk_d.py:252`, `dark.html`). */
+  .hero-card,
+  .tool-band {
+    --hero-plate: var(--ink);
+    --hero-ball-hover: var(--crane);
+    --band-bg: var(--ink);
+    --band-fg: #fff;
+    --band-hover: var(--signal);
+  }
+
+  .dark .hero-card,
+  .dark .tool-band {
+    --hero-plate: #f3f7d4;
+    --hero-ball-hover: var(--signal);
+    --band-bg: #f3f7d4;
+    --band-fg: #1b1c17;
+    --band-hover: var(--ink);
+  }
+
+  /* The portrait as a card with two plates behind it and a ball in front
+     (`.p3`, `.pk`, `.pw`, `.pi`, `.ball`, mk_d.py:196-209). The pointer tilt
+     (`.mt`) is Step 22's; what is here turns by itself and is a CSS animation,
+     so the "Pause motion" switch and reduced motion hold it still. */
+  .hero-card {
+    position: relative;
+    width: var(--hero-card-w, 19.375rem);
+    aspect-ratio: var(--hero-card-ratio, 310 / 320);
+    perspective: 1200px;
+  }
+
+  .hero-card__tilt {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: hero-tilt 9s ease-in-out infinite alternate;
+  }
+
+  .hero-card__tilt > * {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-plate);
+  }
+
+  .hero-card__back {
+    background: var(--hero-plate);
+    transform: translate3d(18px, 18px, -50px);
+  }
+
+  .hero-card__mid {
+    background: var(--surface);
+    border: 2px solid var(--hero-plate);
+    transform: translate3d(9px, 9px, -25px);
+  }
+
+  .hero-card__img {
+    border: 2px solid var(--hero-plate);
+    overflow: hidden;
+    background: var(--grey);
+  }
+
+  .hero-card__tilt > .hero-card__ball {
+    inset: auto;
+    top: -22px;
+    right: -22px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--hero-plate);
+    transition: background-color 0.3s;
+    animation: hero-bob 4.5s ease-in-out infinite;
+  }
+
+  .hero-card:hover .hero-card__ball {
+    background: var(--hero-ball-hover);
+  }
+
+  /* The Contact photograph on a phone: a banner the width of the form, straight
+     above it. The plates and the tilt are the 3D card's, and a banner has
+     neither; the picture keeps its 2px border and its radius (`.hero-card__img`)
+     so it matches the form. 130px is the height; the picture is `cover`, and its
+     crop is the image's `object-position`. From 900px this class does nothing
+     and the card is the one above. */
+  @media (max-width: 899px) {
+    .hero-card--banner {
+      width: 100%;
+      height: 8.125rem;
+      aspect-ratio: auto;
+      perspective: none;
+    }
+
+    .hero-card--banner .hero-card__tilt {
+      animation: none;
+      transform: none;
+    }
+
+    .hero-card--banner .hero-card__back,
+    .hero-card--banner .hero-card__mid {
+      display: none;
+    }
+  }
+
+  @keyframes hero-tilt {
+    from {
+      transform: rotateY(-7deg) rotateX(3deg);
+    }
+    to {
+      transform: rotateY(7deg) rotateX(-2deg);
+    }
+  }
+
+  @keyframes hero-bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 60px);
+    }
+    50% {
+      transform: translate3d(0, -10px, 80px);
+    }
+  }
+
+  /* The pulsing dot in the role pill (`.pill .dot`, mk_d.py:216-218). */
+  .hero-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--letter);
+    animation: hero-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes hero-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--letter) 35%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 7px color-mix(in oklab, var(--letter) 0%, transparent);
+    }
+  }
+
+  /* The stat's digits roll up once on load (`.od`, mk_d.py:183-188). Each digit
+     is a column of 0 to 9 one em high, shifted by `--d` ems, so the figure is
+     real text that ends where it should. Hovering a cell rolls them again.
+     Under the pause switch they are not paused at 0 (that would read "0"): they
+     are drawn at their final digit, as the logo's intro is under the same rule. */
+  .odo {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+  }
+
+  .odo > span {
+    display: block;
+    animation: odo-roll 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+  }
+
+  .odo i {
+    display: block;
+    height: 1em;
+    font-style: normal;
+  }
+
+  .stat:hover .odo > span {
+    animation: odo-roll-again 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .motion-paused .odo > span {
+    animation: none !important;
+    transform: translateY(calc(var(--d) * -1em));
+  }
+
+  @keyframes odo-roll {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(var(--d) * -1em));
+    }
+  }
+
+  @keyframes odo-roll-again {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(var(--d) * -1em));
+    }
+  }
+
+  /* The tool band (`.mq`, `.mi`, mk_d.py:252-259): a tilted ink band with the
+     tools rolling left. Each track is the whole list once and is as wide as it
+     is, so a track slid by -100% of itself lands on the next copy: the loop has
+     no seam. It pauses under the pointer, under `.motion-paused` (the rule in
+     `@layer base`) and, in the block below, under reduced motion. */
+  .tool-band {
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--band-bg);
+    color: var(--band-fg);
+    white-space: nowrap;
+    transform: rotate(-1.6deg) scale(1.03);
+  }
+
+  .tool-band__track {
+    display: inline-flex;
+    align-items: center;
+    gap: 46px;
+    padding-right: 46px;
+    animation: tool-band-roll var(--band-duration, 70s) linear infinite;
+  }
+
+  .tool-band:hover .tool-band__track {
+    animation-play-state: paused;
+  }
+
+  .tool-band__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+
+  .tool-band__item:hover {
+    color: var(--band-hover);
+  }
+
+  .tool-band__tile {
+    display: grid;
+    min-width: 52px;
+    height: 52px;
+    padding: 0 8px;
+    place-items: center;
+    border-radius: var(--radius-plate);
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  @keyframes tool-band-roll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tool-band__track {
+      animation: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     The skills stack (Step 15; mk_d.py:267-280, :504-509; dark.html:191-204,
+     :298-311).
+
+     Five layers of one isometric stack, drawn with transforms: `.skill-stack`
+     is the 560 by 680 stage the design zooms to .66, `__iso` tips a 340px square
+     57deg back and turns it -45deg, each `__layer` is a face on seven thin
+     plates and floats up and down (`skill-lift`) by its own multiple of `--i`.
+     It is `aria-hidden` and takes no pointer; the list beside it is the content.
+
+     The tones are named per position, `data-tone` 0 (bottom) to 4 (top), and
+     dealt from the top by `SkillStack`, so a Studio with three categories still
+     ends in the strongest layer. `--sk-line` is the face's border.
+
+     A row lights its layer: `[data-skill-row="n"]` hovered turns the face of `[data-skill-layer="n"]` crane with white lettering in
+     light and lime with ink lettering in dark (`.stk:has(.r0:hover) .s4 b`).
+     The row's own flood is `.surface-hover` above. */
+  .skill-stack {
+    --sk-0: #55574f;
+    --sk-0s: #2f302b;
+    --sk-0t: #fff;
+    --sk-1: #8d8f86;
+    --sk-1s: #63655e;
+    --sk-1t: #0b0b0a;
+    --sk-2: #e4e5df;
+    --sk-2s: #b4b6ad;
+    --sk-2t: #0b0b0a;
+    --sk-3: #fff;
+    --sk-3s: #c4c6be;
+    --sk-3t: #0b0b0a;
+    --sk-4: #0b0b0a;
+    --sk-4s: #3a3b35;
+    --sk-4t: #fff;
+    --sk-line: #0b0b0a;
+    --sk-lit: var(--crane);
+    --sk-lit-text: #fff;
+    position: relative;
+    width: 560px;
+    height: 680px;
+    margin: 0 auto;
+    pointer-events: none;
+    /* 364px, which fits the 23rem column (368px); the design's .66 is 370. */
+    zoom: 0.65;
+  }
+
+  .dark .skill-stack {
+    --sk-0: #8d8f86;
+    --sk-0s: #5c5e54;
+    --sk-0t: #1b1c17;
+    --sk-1: #5c5e54;
+    --sk-1s: #3a3b35;
+    --sk-1t: #f3f7d4;
+    --sk-2: #3a3c33;
+    --sk-2s: #24251f;
+    --sk-2t: #f3f7d4;
+    --sk-3: #1b1c17;
+    --sk-3s: #0f100d;
+    --sk-3t: #f3f7d4;
+    --sk-4: #f3f7d4;
+    --sk-4s: #b9bd9e;
+    --sk-4t: #1b1c17;
+    --sk-line: #f3f7d4;
+    --sk-lit: var(--signal);
+    --sk-lit-text: var(--ink);
+  }
+
+  /* One column under 900px: the stage is smaller (`mk_d.py:274`, .6). */
+  @media not all and (min-width: 900px) {
+    .skill-stack {
+      zoom: 0.6;
+    }
+  }
+
+  .skill-stack__iso {
+    position: absolute;
+    top: 296px;
+    left: 110px;
+    width: 340px;
+    height: 340px;
+    transform: rotateX(57deg) rotateZ(-45deg);
+    transform-style: preserve-3d;
+  }
+
+  .skill-stack__shadow {
+    position: absolute;
+    inset: -10px;
+    border-radius: 16px;
+    background: rgb(11 11 10 / 0.16);
+    filter: blur(14px);
+    transform: translateZ(-30px);
+  }
+
+  .skill-stack__layer {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(calc(var(--i) * 58px));
+    transform-style: preserve-3d;
+    animation: skill-lift 5s ease-in-out infinite alternate;
+  }
+
+  .skill-stack__layer i,
+  .skill-stack__layer b {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 6px;
+    transition: background-color 0.25s;
+  }
+
+  .skill-stack__layer b {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 26px 11px;
+    border: 2px solid var(--sk-line);
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+
+  .skill-stack__layer b em {
+    padding-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .skill-stack__layer[data-tone='0'] {
+    --face: var(--sk-0);
+    --side: var(--sk-0s);
+    --text: var(--sk-0t);
+  }
+
+  .skill-stack__layer[data-tone='1'] {
+    --face: var(--sk-1);
+    --side: var(--sk-1s);
+    --text: var(--sk-1t);
+  }
+
+  .skill-stack__layer[data-tone='2'] {
+    --face: var(--sk-2);
+    --side: var(--sk-2s);
+    --text: var(--sk-2t);
+  }
+
+  .skill-stack__layer[data-tone='3'] {
+    --face: var(--sk-3);
+    --side: var(--sk-3s);
+    --text: var(--sk-3t);
+  }
+
+  .skill-stack__layer[data-tone='4'] {
+    --face: var(--sk-4);
+    --side: var(--sk-4s);
+    --text: var(--sk-4t);
+  }
+
+  .skill-stack__layer i {
+    background: var(--side);
+  }
+
+  .skill-stack__layer b {
+    background: var(--face);
+    color: var(--text);
+  }
+
+  [data-skills]:has([data-skill-row='0']:hover)
+    [data-skill-layer='0']
+    b,
+  [data-skills]:has([data-skill-row='1']:hover)
+    [data-skill-layer='1']
+    b,
+  [data-skills]:has([data-skill-row='2']:hover)
+    [data-skill-layer='2']
+    b,
+  [data-skills]:has([data-skill-row='3']:hover)
+    [data-skill-layer='3']
+    b,
+  [data-skills]:has([data-skill-row='4']:hover)
+    [data-skill-layer='4']
+    b {
+    background: var(--sk-lit);
+    color: var(--sk-lit-text);
+  }
+
+  @keyframes skill-lift {
+    from {
+      transform: translateZ(calc(var(--i) * 58px));
+    }
+    to {
+      transform: translateZ(calc(var(--i) * 84px));
+    }
+  }
+
+  /* Under reduced motion the layers stay where the animation starts, apart.
+     (The blanket rule in `@layer base` would run the lift once in 0.01ms and
+     drop each layer back onto the one below it.) */
+  @media (prefers-reduced-motion: reduce) {
+    .skill-stack__layer {
+      animation: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     The experience climb (Step 17; D14; mk_d.py:65-97, :281-294, :534).
+
+     A stage of bars with a ball on top. Under reduced motion and under the
+     Pause motion switch nothing here is animated and what is drawn is the rest
+     state: every bar filled and the ball on the last. The animation itself is
+     built per number of jobs by `components/experience/climbCss.ts` and only exists
+     inside `prefers-reduced-motion: no-preference`; `.motion-paused` drops it
+     (as the logo's intro and the stats' digits do, so the bars are not frozen at
+     the first frame, which would show one bar and an empty stage).
+
+     `--w` is a bar's width, which is what the ball's wrapper is too, so
+     `translateX(100%)` on the wrapper is one bar across. The wrapper is as tall as
+     the stage, so `translateY` in per cent is a share of the stage.
+
+     A lit bar (`data-lit`, set while its row is hovered or focused) is lime with
+     ink lettering and a hard shadow, in both themes, as the design's is
+     (`mk_d.py:96`, `:312`). It is not crane: the only crane object here is the
+     résumé button. */
+  .climb {
+    --gap: 0.875rem;
+    --w: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+    --climb-on-bg: var(--letter);
+    --climb-on-fg: var(--ground);
+    --climb-off-bg: color-mix(in oklab, var(--surface) 76%, transparent);
+    --climb-off-fg: var(--letter);
+    position: relative;
+    width: 100%;
+    /* With few jobs the bars stay bars: 4.5rem each at most, so two roles are
+       not two slabs. Five or more fill the column. */
+    max-width: calc(var(--n) * 4.5rem + (var(--n) - 1) * var(--gap));
+    height: clamp(7rem, 22vh, 12.25rem);
+  }
+
+  /* A short window: a shallower stage, so the section clears the window
+     (Experience, D3). */
+  @media (max-height: 760px) {
+    .climb {
+      height: clamp(5.5rem, 17vh, 8.5rem);
+    }
+  }
+
+  .climb__bar {
+    position: absolute;
+    bottom: 0;
+    box-sizing: border-box;
+    width: var(--w);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    border: 2px solid var(--letter);
+    border-radius: var(--radius-plate);
+    background-color: var(--climb-on-bg);
+    color: var(--climb-on-fg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .climb__bar em {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .climb__bar[data-lit] {
+    background-color: var(--signal) !important;
+    color: var(--ink) !important;
+    transform: translate(-4px, -4px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .dark .climb__bar[data-lit] {
+    box-shadow: 6px 6px 0 var(--paper);
+  }
+
+  .climb__ball {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--w);
+    pointer-events: none;
+    transform: translateX(calc((var(--n) - 1) * (100% + var(--gap))));
+  }
+
+  .climb__lift {
+    display: flex;
+    height: 100%;
+    align-items: flex-end;
+    justify-content: center;
+    transform: translateY(calc(var(--last-h) * -1 - 2px));
+  }
+
+  .climb__lift b {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--letter);
+  }
+
+  @keyframes climb-fade {
+    0%,
+    88% {
+      opacity: 1;
+    }
+    91%,
+    97% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .motion-paused .climb,
+  .motion-paused .climb * {
+    animation: none !important;
+  }
+
+  /* The "Now" tag's dot (`.now i`, mk_d.py:294): it blinks, in the design. */
+  .now-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: now-blink 1.6s steps(1) infinite;
+  }
+
+  @keyframes now-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     The smoke (components/background/Smoke.tsx).
+
+     One canvas, fixed to the viewport behind everything: `z-index: -1` in the
+     root stacking context, which paints after <html>'s ground and before the
+     page. It draws nothing the page needs, so it takes no clicks and is hidden
+     from assistive technology. The canvas is made by the component, which also
+     decides whether it ever draws; the host div beside it is an empty block
+     with no height. Nothing here names a colour: the solver reads the theme
+     from the `dark` class itself.
+     --------------------------------------------------------------------------- */
+  .smoke {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------------------------
+     The pattern (components/background/SmokeMount.tsx).
+
+     Scattered pieces of the logo (split pinstripes, stripe trios, crosses, the
+     ball, the underscore) on a 1440 by 1800 tile that wraps in both directions,
+     so it fills any width with no seam. A fixed layer one step below the smoke
+     (`z-index: -2`), in the same root stacking context, so it paints after
+     <html>'s ground and before the smoke and the page. It is a div and not a
+     background on <body>, for the reason given at `body` above: a background on
+     <body> would paint over both layers.
+
+     The files are copies of the design's `pattern-ink.svg` (ink at .26 opacity
+     inside the file) and `pattern-lime.svg`, in public/brand/. The tile and
+     its offset are the design's (`mk_d.py:110`, `.pt`: 40px 40px, 1440px
+     1800px, repeat; the lime file for dark is `:411`). The OPACITY IS NOT: the
+     design draws .65 in light and .17 in dark, and with the smoke running over
+     it that leaves `--letter-muted` at 3.61:1 (light) and 3.30:1 (dark) on the
+     densest pixel, against the 4.5:1 that D39 and Risk 2 hold. The pattern
+     alone is 5.01:1 and 6.02:1, the smoke alone 5.11:1 and 5.28:1 (at the
+     smoke's first caps of .16 and .20). The owner then asked for 10% more
+     smoke (.176 light, .22 dark) and then 20% more again (.211 light, .264
+     dark, `MAXA` in Smoke.tsx). That first left room for no pattern at all
+     (.02 in light and 0 in dark), so it could not be seen. D41 (MP-9) brought
+     it back at .4 in light and .1 in dark and made the room by moving
+     `--letter-muted` instead: #4A5200 to #3C4202 in light and #B4BF9A to
+     #D0D8B4 in dark (the design's .65 and .17 measure 3.28:1 and 3.31:1 with
+     the old colours). The worst pixel is now 4.69:1 in light and 4.63:1 in
+     dark, with the pointer stirring the smoke, measured by e2e/smoke.spec.ts
+     ("the densest decoration keeps the muted text at 4.5:1" and "the pointer
+     light keeps the muted text at 4.5:1").
+     It is not tied to the smoke, so a page with the smoke off still has it.
+
+     **Parallax (Step 22).** The layer is 40px larger than the window on every
+     side (`inset: -40px`, the design's `.pt`, with the tile offset unchanged so
+     the pattern sits where it did), so that it can move without an edge ever
+     showing. `--px` and `--py` (the pointer's place in the window, -0.5 to 0.5,
+     written on <html> by components/site/Pointer.tsx) move it against the
+     pointer by up to 13px: the design's `calc(var(--px) * -26px)`
+     (`mk_d.py:110`); the plan's "26px" is that factor, and the swing it makes is 13px
+     each way (26px from one edge of the window to the other).
+     Without the variables (touch, reduced motion, paused) it is still.
+     --------------------------------------------------------------------------- */
+  .pattern {
+    position: fixed;
+    inset: -40px;
+    z-index: -2;
+    pointer-events: none;
+    background-image: url('/brand/pattern-ink.svg');
+    background-size: 1440px 1800px;
+    background-position: 40px 40px;
+    background-repeat: repeat;
+    opacity: 0.4;
+    translate: calc(var(--px, 0) * -26px) calc(var(--py, 0) * -26px);
+    transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: translate;
+  }
+
+  .dark .pattern {
+    background-image: url('/brand/pattern-lime.svg');
+    opacity: 0.1;
+  }
+
+  /* ---------------------------------------------------------------------------
+     The pointer's ring and light (components/site/Pointer.tsx; D35;
+     mk_d.py:112, :115-118). Both are added to <body> by that component while the
+     pointer is a fine one, motion is not reduced and the switch is off; neither
+     exists otherwise. Both are fixed, take no clicks, and move by `transform`
+     only, so nothing is laid out around them.
+
+     The light is at `z-index: -1`, the smoke's level, and after it in the
+     document, so it paints over the pattern and the smoke and under the page.
+     In light it is the design's white at .16, which only lightens the ground
+     and so only helps the dark lettering. In dark the design's lime at .08 over
+     the thickest smoke took `--letter-muted` to 4.04:1 (the smoke and pattern
+     alone are 4.65), so it is drawn with `mix-blend-mode: lighten` in the colour
+     the design's light makes of the bare ground, rgb(28 31 6) (11 + .08 * (228 -
+     11), and so on): the same glow on the ground, and no change to a pixel
+     that is already brighter, which the densest smoke is. e2e/smoke.spec.ts
+     ("the pointer light keeps the muted text at 4.5:1") measures it.
+
+     The ring is the design's 44px circle in two rules, one in the lettering
+     colour and one in the surface colour outside it, so it shows on any ground.
+     It grows over a link and shrinks while pressed. Both start hidden and take
+     their first position with no transition, so neither flies in from a corner.
+     --------------------------------------------------------------------------- */
+  .pointer-glow,
+  .pointer-ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    will-change: transform;
+  }
+
+  .pointer-glow {
+    width: 720px;
+    height: 720px;
+    margin: -360px 0 0 -360px;
+    border-radius: 50%;
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      rgb(255 255 255 / 0.16),
+      rgb(255 255 255 / 0.05) 45%,
+      rgb(255 255 255 / 0)
+    );
+  }
+
+  .dark .pointer-glow {
+    mix-blend-mode: lighten;
+    background: radial-gradient(
+      closest-side,
+      rgb(28 31 6),
+      rgb(28 31 6 / 0.3125) 45%,
+      rgb(28 31 6 / 0)
+    );
+  }
+
+  .pointer-ring {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border: 2px solid var(--letter);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px var(--surface);
+    z-index: 100;
+  }
+
+  /* ---------------------------------------------------------------------------
+     The floating back-to-top button (components/site/BackToTop.tsx).
+
+     Fixed at the bottom right, 48px on a phone and 56px from 640px, the safe-area
+     insets respected so it clears a home indicator or a rounded corner. z-index
+     30: over the page, the smoke (-1) and the pattern (-2), and under the header
+     (40, which holds the open phone menu). Hidden until the first screen has
+     gone: `visibility` is part of the fade so the hidden button is also out of
+     the tab order. There is no fade under reduced motion or `.motion-paused`.
+     --------------------------------------------------------------------------- */
+  .back-to-top {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 30;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s,
+      visibility 0.25s,
+      transform 0.2s;
+  }
+
+  .back-to-top[data-shown='true'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (min-width: 640px) {
+    .back-to-top {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+  }
+
+  .back-to-top__face {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid var(--letter);
+    box-shadow: 0 0 0 1.5px var(--surface);
+    background: var(--surface);
+  }
+
+  .back-to-top__face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .back-to-top__badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--ground);
+    background: var(--letter);
+    color: var(--ground);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .back-to-top:hover,
+  .back-to-top:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .back-to-top:hover .back-to-top__badge,
+  .back-to-top:focus-visible .back-to-top__badge {
+    background: var(--crane);
+    color: var(--ground);
+  }
+
+  .motion-paused .back-to-top,
+  .motion-paused .back-to-top__badge {
+    transition: none;
+  }
+
+  .motion-paused .back-to-top:hover,
+  .motion-paused .back-to-top:focus-visible {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top,
+    .back-to-top__badge {
+      transition: none !important;
+    }
+
+    .back-to-top:hover,
+    .back-to-top:focus-visible {
+      transform: none;
+    }
+  }
+
+  /* `<main>` takes programmatic focus after a back-to-top click; it is not a
+     control, so it carries no ring. */
+  main[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  .pointer-glow[data-on],
+  .pointer-ring[data-on] {
+    opacity: 1;
+  }
+
+  .pointer-glow[data-on] {
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.3s;
+  }
+
+  .pointer-ring[data-on] {
+    transition:
+      transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.2s,
+      opacity 0.3s;
+  }
+
+  .pointer-ring[data-link] {
+    scale: 1.6;
+    background-color: color-mix(in oklab, var(--surface) 42%, transparent);
+  }
+
+  .pointer-ring[data-down] {
+    scale: 0.72;
+  }
+
+  .pointer-ring[data-link][data-down] {
+    scale: 1.25;
+  }
+
+  /* The image treatment: prints grey, comes up in colour under the pointer.
+     This exact chain was repeated nine times across six files. `.plate-img`
+     is the hover form (eight of the nine); `.plate-img-group` is the one in
+     Skill.tsx, where the trigger is the surrounding `.group`, not the image.
+     The transition is neutralised by the reduced-motion rule above. */
+  .plate-img {
+    @apply filter grayscale hover:grayscale-0 transition duration-300 ease-in-out;
+  }
+
+  .plate-img-group {
+    @apply filter grayscale group-hover:grayscale-0 transition duration-300 ease-in-out;
+  }
+
+  /* `rounded-plate`, not `rounded-chip`: a painted sign has a cut edge, and the
+     pill was the most template-looking shape on the page. `inline-block` is
+     required now that these are anchors rather than buttons — vertical padding
+     and a border do nothing on an inline box.
+
+     --radius-chip stays defined; the blog's tag filters are what it is for. */
+  /* Code blocks, highlighted in one colour.
+     sugar-high emits inline `color: var(--sh-*)` per token, so the palette is
+     set here and inherited into the block. It is deliberately monochrome: the
+     design direction reserves --crane for live markers and link underlines, and
+     a generic editor theme would drop eight unrelated hues into a two-colour
+     screen print. Weight, opacity and italics carry the distinctions instead,
+     which is what a printed listing has always done. */
+  .code-plate {
+    --sh-identifier: var(--paper-ink);
+    --sh-keyword: var(--paper-ink);
+    --sh-string: color-mix(in oklab, var(--paper-ink) 72%, transparent);
+    --sh-class: var(--paper-ink);
+    --sh-property: color-mix(in oklab, var(--paper-ink) 82%, transparent);
+    --sh-entity: color-mix(in oklab, var(--paper-ink) 82%, transparent);
+    --sh-jsxliterals: color-mix(in oklab, var(--paper-ink) 82%, transparent);
+    --sh-sign: color-mix(in oklab, var(--paper-ink) 55%, transparent);
+    --sh-comment: color-mix(in oklab, var(--paper-ink) 50%, transparent);
+  }
+
+  /* Keywords and class names are the two things worth finding at a glance, so
+     they take weight rather than hue. */
+  .code-plate .sh__token--keyword,
+  .code-plate .sh__token--class {
+    font-weight: 700;
+  }
+
+  .code-plate .sh__token--comment {
+    font-style: italic;
+  }
+
+  .heroButton {
+    @apply inline-block px-2 md:px-4 py-1 border border-letter/15 rounded-plate uppercase text-xs tracking-widest text-letter-muted md:text-xl font-semibold font-display transition-all hover:border-letter/90 hover:text-letter;
+  }
+
+  /* ---------------------------------------------------------------------------
+     The contact form's ball (Step 19; `.bl`, mk_d.py:296-298, dark.html:241-242).
+
+     A 52px disc over the form's top edge that squashes, springs up and falls
+     back (`bnc`, 1.5s). Ink in light and paper in dark, and it turns crane (red)
+     in light and lime in dark while the form is under the pointer or holds the
+     focus, the same pair the hero's ball uses. It is decoration: `aria-hidden`,
+     no pointer events. The animation is a CSS animation inside `no-preference`,
+     so reduced motion draws it at rest and the "Pause motion" rule holds it. */
+  .contact-form {
+    --contact-ball: var(--ink);
+    --contact-ball-hover: var(--crane);
+  }
+
+  .dark .contact-form {
+    --contact-ball: #f3f7d4;
+    --contact-ball-hover: var(--signal);
+  }
+
+  .contact-ball {
+    position: absolute;
+    top: -3.375rem;
+    right: 3.5rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--contact-ball);
+    transform-origin: 50% 100%;
+    transition: background-color 0.3s;
+    pointer-events: none;
+  }
+
+  .contact-form:hover .contact-ball,
+  .contact-form:focus-within .contact-ball {
+    background: var(--contact-ball-hover);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-ball {
+      animation: contact-bounce 1.5s infinite;
+    }
+  }
+
+  @keyframes contact-bounce {
+    0% {
+      transform: translateY(0) scale(1.14, 0.86);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    12% {
+      transform: translateY(-18px) scale(0.97, 1.03);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    50% {
+      transform: translateY(-64px) scale(1, 1);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+    }
+    92% {
+      transform: translateY(-10px) scale(0.97, 1.03);
+      animation-timing-function: linear;
+    }
+    100% {
+      transform: translateY(0) scale(1.14, 0.86);
+    }
+  }
+
+  /* Was bg-[#7d7d7d] with text-[rgb(237,228,20)] hardcoded, which meant the
+     form kept a grey-and-yellow look in both themes and ignored the palette.
+     On tokens it inverts with everything else.
+
+     `outline-none` is gone. It suppressed the global :focus-visible ring, which
+     made these four fields the only interactive elements on the site with no
+     visible focus indicator at all — a WCAG 2.4.7 failure, found by walking the
+     page's 22 tab stops at Step 9. The crane border on focus stays as the
+     colour cue; the ring is what makes the focused field findable.
+
+     `placeholder:` is gone with the placeholders themselves: every field has a
+     real <label> now, and a placeholder repeating it was doing the label's job
+     badly and only until the person started typing. */
+  /* A full border at 50%, not a 25% bottom rule. `--plate` is one step off the
+     ground by design, which is right for a panel but leaves a form field at
+     1.20:1 against the page — invisible as a control. WCAG 1.4.11 wants 3:1 on
+     the boundary that identifies a component, and the old `border-b
+     border-letter/25` measured 2.08:1 light / 2.29:1 dark with no top edge at
+     all. At 50% the boundary measures 3.98:1 light and 4.77:1 dark, sampled
+     from composited pixels rather than computed strings — Tailwind v4 emits
+     `oklab()` for alpha colours, so reading those components as RGB gives
+     confidently wrong answers. */
+  .contactInput {
+    @apply bg-plate text-letter rounded-plate border border-letter/50 px-3.5 py-2 transition-all hover:border-letter/75 focus:border-crane;
+  }
+
+  /* The fields are compact so the whole form is on the screen at once on a
+     laptop (the owner's ask). A finger needs more than a pointer does, so on a
+     touch screen and on any window narrow enough to be a phone the box keeps
+     the 44px a touch target needs (the textarea is taller anyway). */
+  @media (pointer: coarse), (max-width: 899px) {
+    .contactInput {
+      min-height: 2.75rem;
+    }
+  }
+}

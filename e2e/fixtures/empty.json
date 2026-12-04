@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "pageInfo",
+    "_type": "pageInfo",
+    "name": "Moses Peter",
+    "role": "Full Stack Engineer",
+    "heroImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-0911aed621a145fb7a54b129692bc6e22372a4a3-1200x1500-jpg"
+      }
+    },
+    "profilePic": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-5d45a009b0383b5b3064b9820c18530333c910f9-1200x1500-jpg"
+      }
+    }
+  },
+  {
+    "_id": "experience-1",
+    "_type": "experience",
+    "jobTitle": "Engineer 1",
+    "company": "Company 1",
+    "dateStarted": "2025-01-01",
+    "points": [
+      "One thing done at company 1."
+    ]
+  },
+  {
+    "_id": "experience-2",
+    "_type": "experience",
+    "jobTitle": "Engineer 2",
+    "company": "Company 2",
+    "dateStarted": "2025-02-01",
+    "points": [
+      "One thing done at company 2."
+    ]
+  },
+  {
+    "_id": "skill-1",
+    "_type": "skill",
+    "Title": "Alpha"
+  },
+  {
+    "_id": "skill-2",
+    "_type": "skill",
+    "Title": "Beta"
+  },
+  {
+    "_id": "skill-3",
+    "_type": "skill",
+    "Title": "Gamma"
+  },
+  {
+    "_id": "skill-4",
+    "_type": "skill",
+    "Title": "Delta"
+  },
+  {
+    "_id": "project-1",
+    "_type": "project",
+    "Title": "Sample project",
+    "slug": {
+      "_type": "slug",
+      "current": "sample-project"
+    },
+    "summary": "A project with no image."
+  }
+]

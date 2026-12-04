@@ -1,0 +1,9 @@
+/**
+ * The mark's outline, apart from the component that animates it.
+ *
+ * MosesPeterLogo.tsx is a client module, and a server module that imports a
+ * constant from a client module gets a client reference, not the string. The
+ * share card (components/og/card.tsx) is server code, so the path lives here,
+ * where both can import it, and the logo re-exports it.
+ */
+export const MARK = "M3 0h34a3 3 0 0 1 3 3v66a3 3 0 0 1 -3 3h-34a3 3 0 0 1 -3 -3v-66a3 3 0 0 1 3 -3zM3 96h34a3 3 0 0 1 3 3v98a3 3 0 0 1 -3 3h-34a3 3 0 0 1 -3 -3v-98a3 3 0 0 1 3 -3zM51 18h2a3 3 0 0 1 3 3v48a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-48a3 3 0 0 1 3 -3zM51 96h2a3 3 0 0 1 3 3v44a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-44a3 3 0 0 1 3 -3zM67 36h2a3 3 0 0 1 3 3v30a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-30a3 3 0 0 1 3 -3zM67 96h2a3 3 0 0 1 3 3v62a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-62a3 3 0 0 1 3 -3zM83 54h2a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3zM83 96h2a3 3 0 0 1 3 3v80a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-80a3 3 0 0 1 3 -3zM99 96h2a3 3 0 0 1 3 3V194L100 200L96 194V99a3 3 0 0 1 3 -3zM115 54h2a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3zM115 96h2a3 3 0 0 1 3 3v80a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-80a3 3 0 0 1 3 -3zM131 36h2a3 3 0 0 1 3 3v30a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-30a3 3 0 0 1 3 -3zM131 96h2a3 3 0 0 1 3 3v62a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-62a3 3 0 0 1 3 -3zM147 18h2a3 3 0 0 1 3 3v48a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-48a3 3 0 0 1 3 -3zM147 96h2a3 3 0 0 1 3 3v44a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-44a3 3 0 0 1 3 -3zM163 0h34a3 3 0 0 1 3 3v66a3 3 0 0 1 -3 3h-34a3 3 0 0 1 -3 -3v-66a3 3 0 0 1 3 -3zM163 96h34a3 3 0 0 1 3 3v98a3 3 0 0 1 -3 3h-34a3 3 0 0 1 -3 -3v-98a3 3 0 0 1 3 -3zM227 0h34a3 3 0 0 1 3 3v66a3 3 0 0 1 -3 3h-34a3 3 0 0 1 -3 -3v-66a3 3 0 0 1 3 -3zM227 96h34a3 3 0 0 1 3 3v98a3 3 0 0 1 -3 3h-34a3 3 0 0 1 -3 -3v-98a3 3 0 0 1 3 -3zM275 192h106a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-106a3 3 0 0 1 -3 -3v-2a3 3 0 0 1 3 -3z";

@@ -1,0 +1,58 @@
+version: 2
+
+# Grouped so a quiet week is one PR, not fifteen. Majors stay ungrouped and
+# separate: `next` 15 → 16 or `sanity` 3 → 5 deserves its own review, not a
+# line in a batch of patch bumps.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      patch-and-minor:
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: "MP_chore/deps"
+    # Both of these were merged once and broke `npm run lint` outright, which
+    # is how they got here. eslint-config-next@16 advertises `eslint >=9.0.0`
+    # and `typescript >=3.3.1`, but the plugins it bundles are stricter than
+    # its own peer range admits:
+    #
+    #   eslint 10   — eslint-plugin-react@7.37 still calls context.getFilename(),
+    #                 removed in 10. Its own peer stops at ^9.7.
+    #   typescript 7 — typescript-eslint refuses to load at all; it supports
+    #                 <6.1.0 and tracks 7.x in typescript-eslint#10940.
+    #
+    # Drop whichever entry is stale once eslint-config-next ships plugins that
+    # handle it. Minor and patch updates to both still come through as normal.
+    #
+    # @sanity/icons 5 is here for a different reason: it is not a bump but a
+    # redesign. v3 exports one component per icon (`DocumentTextIcon`); v5
+    # exports two things total, `Icon` and `icons`, and every schema file in
+    # sanity/schemaTypes would have to be rewritten against the new API for no
+    # change a visitor would ever see. Worth doing deliberately, not on a
+    # Monday morning autopilot PR.
+    ignore:
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      # Minor too, for typescript only: the supported range is `<6.1.0`, so a
+      # 6.1 bump breaks it exactly like 7.0 did. Hence the `~6.0.3` pin.
+      - dependency-name: typescript
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "@sanity/icons"
+        update-types: ["version-update:semver-major"]
+
+  # Keeps actions/checkout and actions/setup-node current; unmaintained action
+  # versions are their own supply-chain risk.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "MP_chore/actions"

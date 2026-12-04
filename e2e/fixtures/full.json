@@ -1,0 +1,961 @@
+[
+  {
+    "_id": "pageInfo",
+    "_type": "pageInfo",
+    "name": "Moses Peter",
+    "role": "Full Stack Engineer",
+    "email": "hello@example.com",
+    "phoneNumber": "000 000 0000",
+    "address": "Kampala, Uganda",
+    "backgroundInformation": "Hey, I’m Moses Peter, a full-stack dev and UI/UX designer who loves turning ideas into smooth, responsive web and mobile apps. With a Computer Engineering background and a Google UX/UI certification, I enjoy blending design and development to build products people actually enjoy using. I’m always learning new things, exploring new tools, and finding smarter ways to solve problems through design and code.",
+    "heroImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-0911aed621a145fb7a54b129692bc6e22372a4a3-1200x1500-jpg"
+      }
+    },
+    "profilePic": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-5d45a009b0383b5b3064b9820c18530333c910f9-1200x1500-jpg"
+      }
+    },
+    "intro": "Full-stack engineer and UI/UX designer. I turn ideas into secure, responsive web and mobile apps that people enjoy using.",
+    "heroMeta": [
+      "UTC+3",
+      "English, Arabic",
+      "Web, mobile and AI"
+    ],
+    "stats": [
+      {
+        "_key": "s1",
+        "value": "5",
+        "label": "Engineering roles",
+        "note": "Intern to full stack engineer"
+      },
+      {
+        "_key": "s2",
+        "value": "3",
+        "label": "Industries",
+        "note": "Football, banking, hospitality"
+      },
+      {
+        "_key": "s3",
+        "value": "29",
+        "label": "Tools in my stack",
+        "note": "From design to DevOps"
+      },
+      {
+        "_key": "s4",
+        "value": "20",
+        "unit": "%",
+        "label": "API performance gain",
+        "note": "At Supacom Technologies"
+      }
+    ],
+    "credentials": [
+      {
+        "_key": "c1",
+        "kind": "Degree",
+        "title": "Bachelor’s degree in Computer Engineering",
+        "issuer": "ISBAT University Uganda"
+      },
+      {
+        "_key": "c2",
+        "kind": "Certificate",
+        "title": "Google UX/UI Design Certificate",
+        "issuer": "Google, on Coursera"
+      },
+      {
+        "_key": "c3",
+        "kind": "Course",
+        "title": "Web Development Bootcamp",
+        "issuer": "Angela Yu, on Udemy"
+      }
+    ],
+    "experienceIntro": "I have experience building software for Premier League clubs, banking software and hospitality software.",
+    "industries": [
+      {
+        "_key": "i1",
+        "label": "Football",
+        "line": "Software for Premier League clubs",
+        "icon": "football"
+      },
+      {
+        "_key": "i2",
+        "label": "Banking",
+        "line": "Banking software",
+        "icon": "banking"
+      },
+      {
+        "_key": "i3",
+        "label": "Hospitality",
+        "line": "Hospitality software",
+        "icon": "hospitality"
+      }
+    ],
+    "tagline": "Full-stack engineer and UI/UX designer in Kampala, Uganda.",
+    "resume": {
+      "_type": "file",
+      "asset": {
+        "_type": "reference",
+        "_ref": "file-a2b41bbaa70d5e60853e1011e31a6488e8eac1ac-pdf"
+      }
+    }
+  },
+  {
+    "_id": "file-a2b41bbaa70d5e60853e1011e31a6488e8eac1ac-pdf",
+    "_type": "sanity.fileAsset",
+    "url": "https://cdn.sanity.io/files/e2e00000/fixture/resume.pdf",
+    "mimeType": "application/pdf",
+    "extension": "pdf"
+  },
+  {
+    "_id": "social-1",
+    "_type": "social",
+    "Title": "github",
+    "url": "https://github.com/example"
+  },
+  {
+    "_id": "social-2",
+    "_type": "social",
+    "Title": "linkedin",
+    "url": "https://www.linkedin.com/in/example"
+  },
+  {
+    "_id": "social-3",
+    "_type": "social",
+    "Title": "twitter",
+    "url": "https://x.com/example"
+  },
+  {
+    "_id": "social-4",
+    "_type": "social",
+    "Title": "whatsApp",
+    "url": "https://wa.me/0000000000"
+  },
+  {
+    "_id": "experience-5",
+    "_type": "experience",
+    "jobTitle": "Software Engineering Intern",
+    "company": "Supacom Technologies",
+    "companyImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-bd9fdfb6db69d2ce930e39cd66156dbe0873fcba-200x200-jpg"
+      }
+    },
+    "dateStarted": "2025-02-01",
+    "isCurrentlyWorkingHere": false,
+    "summary": "Worked on SaaS products across front end and back end, and optimised API performance by 20%.",
+    "workMode": "Hybrid",
+    "points": [
+      "Worked on SaaS products across front end and back end.",
+      "Optimised API performance by 20%."
+    ],
+    "dateEnded": "2025-05-01"
+  },
+  {
+    "_id": "experience-4",
+    "_type": "experience",
+    "jobTitle": "Full Stack Developer (Contract)",
+    "company": "EyalJunub",
+    "companyImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-cdb0d48c90c4d450d82d7b8faf7fe2588e712b05-200x200-jpg"
+      }
+    },
+    "dateStarted": "2025-05-01",
+    "isCurrentlyWorkingHere": false,
+    "summary": "Responsive React front ends and Node.js services on Firebase, deployed on Vercel and Firebase Hosting.",
+    "workMode": "Remote",
+    "points": [
+      "Built responsive React front ends.",
+      "Built Node.js services on Firebase, deployed on Vercel and Firebase Hosting."
+    ],
+    "dateEnded": "2025-08-01"
+  },
+  {
+    "_id": "experience-3",
+    "_type": "experience",
+    "jobTitle": "Software Engineer",
+    "company": "Biokeeper Uganda Co. LTD",
+    "companyImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-e7ce29dc119eefbcffc08ed4c1fd31c87553b4f5-200x200-jpg"
+      }
+    },
+    "dateStarted": "2025-08-01",
+    "isCurrentlyWorkingHere": false,
+    "summary": "Built and maintained production Android and iOS apps in React Native, with backends on PostgreSQL, Firebase and GraphQL.",
+    "workMode": "Remote / Hybrid",
+    "points": [
+      "Built and maintained production Android and iOS apps in React Native.",
+      "Built backends on PostgreSQL, Firebase and GraphQL."
+    ],
+    "dateEnded": "2026-01-01",
+    "location": "Kampala"
+  },
+  {
+    "_id": "experience-2",
+    "_type": "experience",
+    "jobTitle": "Full Stack Engineer (Apprenticeship)",
+    "company": "E&M Technology House Ltd",
+    "companyImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-a2e43190e2a75a8d257ae6b4cad4d4523c4737ae-200x200-jpg"
+      }
+    },
+    "dateStarted": "2026-01-01",
+    "isCurrentlyWorkingHere": false,
+    "summary": "Designed scalable microservices in Spring Boot, applied security best practices and integrated machine learning into software systems.",
+    "workMode": "Hybrid",
+    "points": [
+      "Designed scalable microservices in Spring Boot and applied security best practices.",
+      "Integrated machine learning into software systems."
+    ],
+    "dateEnded": "2026-07-01",
+    "location": "Kampala"
+  },
+  {
+    "_id": "experience-1",
+    "_type": "experience",
+    "jobTitle": "Full Stack Engineer",
+    "company": "OnsideSystems",
+    "companyImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-3e1f975601f59090decc8f2d5ced72010162e48e-200x200-jpg"
+      }
+    },
+    "dateStarted": "2026-07-01",
+    "isCurrentlyWorkingHere": true,
+    "summary": "Building secure, scalable software and reliable communication between distributed services, with AI-enabled features, in Python and FastAPI.",
+    "workMode": "Remote",
+    "points": [
+      "Building secure, scalable software in Python and FastAPI.",
+      "Building reliable communication between distributed services, with AI-enabled features."
+    ],
+    "location": "United Kingdom"
+  },
+  {
+    "_id": "skill-1",
+    "_type": "skill",
+    "Title": "Figma",
+    "category": "UI/UX design",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-624cc231a91fc6a626e26724301a8e0ab031deae-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-2",
+    "_type": "skill",
+    "Title": "Google UX/UI Design",
+    "category": "UI/UX design",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-e4f81466edee5e547f9f0c0747236df951064dd3-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-3",
+    "_type": "skill",
+    "Title": "React.js",
+    "category": "Frontend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-ac7f9f5cb29a337e0b2d39b57d1b785bc6da9a30-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-4",
+    "_type": "skill",
+    "Title": "React Native",
+    "category": "Frontend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-a92cf82429eb051bd5fb44437c0d471020b509c7-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-5",
+    "_type": "skill",
+    "Title": "Next.js",
+    "category": "Frontend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-2f29318b85e59440ce10d14d2ce834ecd9cb709c-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-6",
+    "_type": "skill",
+    "Title": "TypeScript",
+    "category": "Frontend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-165daeb5693003313f1e79a282eff0f7b1251d9c-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-7",
+    "_type": "skill",
+    "Title": "JavaScript",
+    "category": "Frontend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-8f802cc419541242f84e031720f9f707f146e7cf-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-8",
+    "_type": "skill",
+    "Title": "Tailwind CSS",
+    "category": "Frontend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-128ac20ab3275895264c5b7a684b455cb23c987c-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-9",
+    "_type": "skill",
+    "Title": "Python",
+    "category": "Backend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-b820c4d46dc8be00352b6a5babc5c9064445e754-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-10",
+    "_type": "skill",
+    "Title": "FastAPI",
+    "category": "Backend",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-138a6a0c70c924cc87f71734c8b9398c2bcba3bf-200x200-jpg"
+      }
+    }
+  },
+  {
+    "_id": "skill-11",
+    "_type": "skill",
+    "Title": "Spring Boot",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-12",
+    "_type": "skill",
+    "Title": "Node.js",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-13",
+    "_type": "skill",
+    "Title": "Express.js",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-14",
+    "_type": "skill",
+    "Title": "REST",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-15",
+    "_type": "skill",
+    "Title": "GraphQL",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-16",
+    "_type": "skill",
+    "Title": "PostgreSQL",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-17",
+    "_type": "skill",
+    "Title": "MongoDB",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-18",
+    "_type": "skill",
+    "Title": "Firebase",
+    "category": "Backend"
+  },
+  {
+    "_id": "skill-19",
+    "_type": "skill",
+    "Title": "OpenAI API",
+    "category": "AI"
+  },
+  {
+    "_id": "skill-20",
+    "_type": "skill",
+    "Title": "Claude API",
+    "category": "AI"
+  },
+  {
+    "_id": "skill-21",
+    "_type": "skill",
+    "Title": "Claude Code",
+    "category": "AI"
+  },
+  {
+    "_id": "skill-22",
+    "_type": "skill",
+    "Title": "AI agents",
+    "category": "AI"
+  },
+  {
+    "_id": "skill-23",
+    "_type": "skill",
+    "Title": "MCP",
+    "category": "AI"
+  },
+  {
+    "_id": "skill-24",
+    "_type": "skill",
+    "Title": "ML integration",
+    "category": "AI"
+  },
+  {
+    "_id": "skill-25",
+    "_type": "skill",
+    "Title": "Prompt engineering",
+    "category": "AI"
+  },
+  {
+    "_id": "skill-26",
+    "_type": "skill",
+    "Title": "Docker",
+    "category": "DevOps"
+  },
+  {
+    "_id": "skill-27",
+    "_type": "skill",
+    "Title": "Kubernetes",
+    "category": "DevOps"
+  },
+  {
+    "_id": "skill-28",
+    "_type": "skill",
+    "Title": "CI/CD",
+    "category": "DevOps"
+  },
+  {
+    "_id": "skill-29",
+    "_type": "skill",
+    "Title": "Git and GitHub",
+    "category": "DevOps"
+  },
+  {
+    "_id": "project-2",
+    "_type": "project",
+    "_createdAt": "2025-06-10T09:00:00Z",
+    "Title": "X clone",
+    "slug": {
+      "_type": "slug",
+      "current": "x-clone"
+    },
+    "summary": "A full-stack Twitter replica built with Next.js, PostgreSQL and Prisma, with real-time tweets, follows, likes and mentions.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-e6f5bbea41cce5418dd51a4f2f56eb6f1ecd9d28-1600x1000-jpg"
+      }
+    },
+    "linkToBuild": "https://example.com/x-clone",
+    "technologies": [
+      {
+        "_type": "reference",
+        "_ref": "skill-5",
+        "_key": "t0"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-6",
+        "_key": "t1"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-16",
+        "_key": "t2"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-26",
+        "_key": "t3"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b1s",
+            "text": "A full-stack Twitter replica built with Next.js, PostgreSQL and Prisma, with real-time tweets, follows, likes and mentions.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "featured": false,
+    "kind": "product",
+    "order": 4,
+    "role": "CTO"
+  },
+  {
+    "_id": "project-4",
+    "_type": "project",
+    "_createdAt": "2025-10-10T09:00:00Z",
+    "Title": "Chat app",
+    "slug": {
+      "_type": "slug",
+      "current": "chat-app"
+    },
+    "summary": "A small chat app built to learn a stack end to end.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-e6f5bbea41cce5418dd51a4f2f56eb6f1ecd9d28-1600x1000-jpg"
+      }
+    },
+    "linkToBuild": "https://example.com/chat-app",
+    "technologies": [
+      {
+        "_type": "reference",
+        "_ref": "skill-5",
+        "_key": "t0"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-6",
+        "_key": "t1"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-16",
+        "_key": "t2"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-26",
+        "_key": "t3"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b1s",
+            "text": "A full-stack Twitter replica built with Next.js, PostgreSQL and Prisma, with real-time tweets, follows, likes and mentions.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "featured": false,
+    "kind": "practice",
+    "order": 10
+  },
+  {
+    "_id": "project-3",
+    "_type": "project",
+    "_createdAt": "2025-09-10T09:00:00Z",
+    "Title": "LinkedIn clone",
+    "slug": {
+      "_type": "slug",
+      "current": "linkedin-clone"
+    },
+    "summary": "A lightweight professional networking platform with user profiles, job listings, posts and resume uploads.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-06057f92d076dce813a52beaf15eb0c96a19039a-1600x1000-jpg"
+      }
+    },
+    "linkToBuild": "https://example.com/linkedin-clone",
+    "technologies": [
+      {
+        "_type": "reference",
+        "_ref": "skill-5",
+        "_key": "t0"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-6",
+        "_key": "t1"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-18",
+        "_key": "t2"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-8",
+        "_key": "t3"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b1s",
+            "text": "A lightweight professional networking platform with user profiles, job listings, posts and resume uploads.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "featured": false,
+    "kind": "company",
+    "role": "Backend developer",
+    "order": 3
+  },
+  {
+    "_id": "project-1",
+    "_type": "project",
+    "_createdAt": "2025-01-10T09:00:00Z",
+    "Title": "Eyal Junub Travel Agency",
+    "slug": {
+      "_type": "slug",
+      "current": "eyal-junub-travel-agency"
+    },
+    "summary": "A full-stack study abroad platform I designed and developed independently. Students discover global programs, track visa applications and manage documents.",
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-a2946b2c34ae5ebb574835e65a6a80e04a0a2ba4-1600x1000-jpg"
+      }
+    },
+    "linkToBuild": "https://example.com/eyal-junub-travel-agency",
+    "technologies": [
+      {
+        "_type": "reference",
+        "_ref": "skill-3",
+        "_key": "t0"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-6",
+        "_key": "t1"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-18",
+        "_key": "t2"
+      },
+      {
+        "_type": "reference",
+        "_ref": "skill-8",
+        "_key": "t3"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b1s",
+            "text": "A full-stack study abroad platform I designed and developed independently. Students discover global programs, track visa applications and manage documents.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "featured": true,
+    "kind": "client",
+    "role": "Designer and developer",
+    "order": 2
+  },
+  {
+    "_id": "tag-1",
+    "_type": "tag",
+    "title": "Engineering",
+    "slug": {
+      "_type": "slug",
+      "current": "engineering"
+    },
+    "description": "Posts about engineering."
+  },
+  {
+    "_id": "tag-2",
+    "_type": "tag",
+    "title": "Design",
+    "slug": {
+      "_type": "slug",
+      "current": "design"
+    },
+    "description": "Posts about design."
+  },
+  {
+    "_id": "post-1",
+    "_type": "post",
+    "title": "Fixture post one",
+    "slug": {
+      "_type": "slug",
+      "current": "fixture-post-one"
+    },
+    "excerpt": "A short note: Fixture post one.",
+    "publishedAt": "2026-09-01T09:00:00Z",
+    "tags": [
+      {
+        "_type": "reference",
+        "_ref": "tag-1",
+        "_key": "g0"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "p1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "p1s",
+            "text": "Fixture post one. This post is fixture content.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "post-2",
+    "_type": "post",
+    "title": "Fixture post two",
+    "slug": {
+      "_type": "slug",
+      "current": "fixture-post-two"
+    },
+    "excerpt": "A short note: Fixture post two.",
+    "coverImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-4b9c9237d0b60bbc27a79b6840d233e02a111938-1600x900-jpg"
+      }
+    },
+    "publishedAt": "2026-10-01T09:00:00Z",
+    "tags": [
+      {
+        "_type": "reference",
+        "_ref": "tag-1",
+        "_key": "g0"
+      },
+      {
+        "_type": "reference",
+        "_ref": "tag-2",
+        "_key": "g1"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "p1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "p1s",
+            "text": "Fixture post two. This post is fixture content.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "post-3",
+    "_type": "post",
+    "title": "Fixture post three",
+    "slug": {
+      "_type": "slug",
+      "current": "fixture-post-three"
+    },
+    "excerpt": "A short note: Fixture post three.",
+    "coverImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-8eb5c6bd9254702da495a2a5327d631f14cbd72f-1600x900-jpg"
+      }
+    },
+    "publishedAt": "2026-11-01T09:00:00Z",
+    "tags": [
+      {
+        "_type": "reference",
+        "_ref": "tag-2",
+        "_key": "g0"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "p1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "p1s",
+            "text": "Fixture post three. This post is fixture content.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "post-4",
+    "_type": "post",
+    "title": "Fixture post from the future",
+    "slug": {
+      "_type": "slug",
+      "current": "fixture-post-from-the-future"
+    },
+    "excerpt": "A short note: Fixture post from the future.",
+    "coverImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-8cc9788a4df6d93f56c1e85b19229739882aa41d-1600x900-jpg"
+      }
+    },
+    "publishedAt": "2099-01-01T09:00:00Z",
+    "tags": [
+      {
+        "_type": "reference",
+        "_ref": "tag-1",
+        "_key": "g0"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "p1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "p1s",
+            "text": "Fixture post from the future. This post is fixture content.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "drafts.post-draft",
+    "_type": "post",
+    "title": "DRAFT MUST NOT RENDER",
+    "slug": {
+      "_type": "slug",
+      "current": "draft-must-not-render"
+    },
+    "excerpt": "A short note: DRAFT MUST NOT RENDER.",
+    "coverImage": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-5f027961a686cc90957653e8c19c23c8cd6e690e-1600x900-jpg"
+      }
+    },
+    "publishedAt": "2026-11-02T09:00:00Z",
+    "tags": [
+      {
+        "_type": "reference",
+        "_ref": "tag-1",
+        "_key": "g0"
+      }
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "p1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "p1s",
+            "text": "DRAFT MUST NOT RENDER. This post is fixture content.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  }
+]

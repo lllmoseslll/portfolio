@@ -1,0 +1,58 @@
+{
+  "label": "1af17b5",
+  "recordedAt": "2026-11-26T18:49:46.599Z",
+  "versions": {
+    "lighthouse": "13.6.0",
+    "chromium": "159.0.8154.6",
+    "lighthouseChrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "playwright": "1.65.1"
+  },
+  "lighthouse": {
+    "/": {
+      "url": "http://localhost:3101/",
+      "scores": {
+        "performance": 73,
+        "accessibility": 96,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "cls": 0.025866473174750493,
+      "tbtMs": 181
+    },
+    "/blog": {
+      "url": "http://localhost:3101/blog",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "cls": 0,
+      "tbtMs": 212
+    }
+  },
+  "axe": {
+    "light": {
+      "/": [
+        "color-contrast"
+      ],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": []
+    },
+    "dark": {
+      "/": [
+        "color-contrast"
+      ],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": []
+    }
+  },
+  "idle": {
+    "longTaskMs": 366,
+    "longTaskCount": 3,
+    "cpuThrottle": 4,
+    "seconds": 10
+  }
+}

@@ -1,0 +1,42 @@
+name: Dependency audit
+
+# The "Vulnerable version of Next.js detected" line Vercel prints at the end of
+# a deploy is only a warning — the deploy ships anyway, and nobody reads build
+# logs twice. This job turns the same information into a red check.
+
+on:
+  schedule:
+    # Mondays, 06:00 UTC. New advisories land continuously; a weekly sweep
+    # catches ones published after the last commit.
+    - cron: "0 6 * * 1"
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: npm audit (runtime deps)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Pinned for the same reason as ci.yml: npm 10 and npm 11 read the same
+      # lockfile differently, and a gate that disagrees with the local run is
+      # worse than no gate.
+      - run: npm i -g npm@11
+
+      # No `npm ci` — audit resolves the lockfile against the registry, so the
+      # install would be a couple of wasted minutes. The gate, its allowlist and
+      # the reason for each entry live in scripts/audit-gate.mjs, so the same
+      # command runs locally: `npm run audit:gate`.
+      - name: Audit
+        run: npm run audit:gate

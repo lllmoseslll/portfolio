@@ -1,0 +1,92 @@
+name: CI
+
+# Runs the same checks Vercel runs, but on every push and pull request, so a
+# broken build is caught before it reaches a deployment. Vercel still builds
+# independently — this does not replace it, it just fails faster and louder.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+# A second push to the same branch cancels the first run still in flight.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, types, contrast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      # Node 22 ships npm 10, which resolves peer ranges differently from the
+      # npm 11 that writes package-lock.json locally. That difference is not
+      # cosmetic: it once failed `npm ci` with "Missing: @types/node@26.1.2 from
+      # lock file" against a lockfile npm 11 considered perfectly in sync. Pin
+      # it so CI and a developer's machine agree on what the lockfile means.
+      - run: npm i -g npm@11
+
+      # `ci` (not `install`) so the lockfile is honoured exactly and never
+      # rewritten mid-run.
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      # scripts/check-contrast.mjs exits 1 when a token pair drops below its
+      # WCAG target, so the a11y contract is enforced here rather than by eye.
+      - name: Contrast tokens
+        run: npm run check:contrast
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    # `next build` prerenders /blog and /projects, which means it reads from
+    # Sanity. Without a project id it fails in sanity/env.ts before the bundler
+    # even starts, so the config check below runs first with a clearer error.
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+      NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
+      NEXT_PUBLIC_BASE_URL: ${{ vars.NEXT_PUBLIC_BASE_URL }}
+      # Only needed if the dataset is private. Leave the secret unset otherwise.
+      NEXT_PUBLIC_SANITY_API_TOKEN: ${{ secrets.NEXT_PUBLIC_SANITY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check Sanity config is present
+        run: |
+          missing=0
+          for key in NEXT_PUBLIC_SANITY_PROJECT_ID NEXT_PUBLIC_SANITY_DATASET NEXT_PUBLIC_BASE_URL; do
+            if [ -z "${!key}" ]; then
+              echo "::error::Missing repository variable $key — add it under Settings → Secrets and variables → Actions → Variables."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      # Same pin as the quality job — see the note there.
+      - run: npm i -g npm@11
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build

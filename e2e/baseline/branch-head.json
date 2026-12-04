@@ -1,0 +1,84 @@
+{
+  "label": "branch-head",
+  "recordedAt": "2026-11-27T22:10:43.983Z",
+  "versions": {
+    "lighthouse": "13.6.0",
+    "chromium": "159.0.8154.6",
+    "lighthouseChrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "playwright": "1.65.1"
+  },
+  "lighthouse": {
+    "/": {
+      "url": "http://localhost:3101/",
+      "scores": {
+        "performance": 79,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "cls": 0.012426264483163285,
+      "tbtMs": 928.267575
+    },
+    "/blog": {
+      "url": "http://localhost:3101/blog",
+      "scores": {
+        "performance": 80,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "cls": 0,
+      "tbtMs": 831.4345750000002
+    }
+  },
+  "axe": {
+    "laptop-light": {
+      "/": [],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": [],
+      "/projects": []
+    },
+    "laptop-dark": {
+      "/": [],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": [],
+      "/projects": []
+    },
+    "light": {
+      "/": [],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": [],
+      "/projects": []
+    },
+    "dark": {
+      "/": [],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": [],
+      "/projects": []
+    },
+    "phone-light": {
+      "/": [],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": [],
+      "/projects": []
+    },
+    "phone-dark": {
+      "/": [],
+      "/blog": [],
+      "/projects/eyal-junub-travel-agency": [],
+      "/blog/fixture-post-three": [],
+      "/projects": []
+    }
+  },
+  "idle": {
+    "longTaskMs": 424,
+    "longTaskCount": 4,
+    "cpuThrottle": 4,
+    "seconds": 10
+  }
+}
