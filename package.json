@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
-    "@portabletext/react": "^7.0.1",
+    "@portabletext/react": "^8.0.2",
     "@sanity/code-input": "^7.3.3",
     "@sanity/icons": "^3.8.0",
     "@sanity/image-url": "^2.1.1",
